@@ -42,7 +42,7 @@ play.addEventListener("click", async () => {
     launcher.hidden = true;
     game.hidden = false;
     cheerpjCreateDisplay(-1, -1, game);
-    const jar = new URL("bronze-stool-illustrated.jar", window.location.href);
+    const jar = new URL("bronze-stool-motion.jar", window.location.href);
     const exitCode = await cheerpjRunJar("/app" + jar.pathname);
     status.textContent = exitCode === 0 ? "" : "The game closed unexpectedly.";
   } catch (error) {
