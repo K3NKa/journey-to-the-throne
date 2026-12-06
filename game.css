@@ -1,0 +1,55 @@
+:root {
+  color-scheme: dark;
+  font-family: Georgia, serif;
+  background: #18120d;
+  color: #f5e8d3;
+}
+
+body {
+  margin: 0;
+}
+
+#launcher {
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: calc(100dvh - 3rem);
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(ellipse, #482e1c, #18120d 72%);
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  color: #18120d;
+  background: #e0ad72;
+  border: 0;
+  border-radius: .35rem;
+  padding: .7rem 2rem;
+  cursor: pointer;
+}
+
+#game {
+  min-width: 1100px;
+  height: max(800px, calc(100dvh - 3rem));
+}
+
+footer {
+  padding: .75rem;
+  text-align: center;
+}
+
+a {
+  color: #e0ad72;
+}
+
+[hidden] {
+  display: none !important;
+}
