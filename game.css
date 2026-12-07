@@ -41,6 +41,17 @@ button {
   height: max(800px, calc(100dvh - 3rem));
 }
 
+body.compact #game {
+  min-width: 0;
+  width: 100%;
+  height: calc(100svh - 36px);
+  overflow: auto;
+}
+
+body.compact button {
+  min-height: 44px;
+}
+
 footer {
   padding: .75rem;
   text-align: center;

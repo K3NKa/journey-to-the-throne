@@ -31,10 +31,20 @@ play.addEventListener("click", async () => {
   status.textContent = "Loading the game…";
 
   try {
+    const compact = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+    document.body.classList.toggle("compact", compact);
+    const properties = ["bronzeStool.browser=true"];
+    if (compact) {
+      properties.push(
+        "bronzeStool.compact=true",
+        "bronzeStool.width=" + document.documentElement.clientWidth,
+        "bronzeStool.height=" + Math.floor(window.innerHeight - 36)
+      );
+    }
     const [, artwork] = await Promise.all([
       cheerpjInit({
         version: 17,
-        javaProperties: ["bronzeStool.browser=true"]
+        javaProperties: properties
       }),
       loadArtwork()
     ]);
@@ -42,7 +52,7 @@ play.addEventListener("click", async () => {
     launcher.hidden = true;
     game.hidden = false;
     cheerpjCreateDisplay(-1, -1, game);
-    const jar = new URL("bronze-stool-motion.jar", window.location.href);
+    const jar = new URL("bronze-stool-mobile.jar", window.location.href);
     const exitCode = await cheerpjRunJar("/app" + jar.pathname);
     status.textContent = exitCode === 0 ? "" : "The game closed unexpectedly.";
   } catch (error) {
