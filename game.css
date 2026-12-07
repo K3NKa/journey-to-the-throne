@@ -44,8 +44,9 @@ button {
 body.compact #game {
   min-width: 0;
   width: 100%;
-  height: calc(100svh - 36px);
-  overflow: auto;
+  height: calc(100dvh - 36px);
+  overflow: hidden;
+  position: relative;
 }
 
 body.compact button {

@@ -3,6 +3,12 @@ const game = document.querySelector("#game");
 const play = document.querySelector("#play");
 const status = document.querySelector("#status");
 
+function fitGameViewport() {
+  const viewport = window.visualViewport;
+  const height = viewport && viewport.scale === 1 ? viewport.height : window.innerHeight;
+  game.style.height = Math.max(1, Math.floor(height) - 36) + "px";
+}
+
 async function loadArtwork() {
   const image = new Image();
   image.src = new URL("edo-chapter-scenes.png", window.location.href);
@@ -30,21 +36,26 @@ play.addEventListener("click", async () => {
   play.disabled = true;
   status.textContent = "Loading the game…";
 
+  const compact = window.matchMedia("(max-width: 1100px), (pointer: coarse)").matches;
   try {
-    const compact = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
     document.body.classList.toggle("compact", compact);
     const properties = ["bronzeStool.browser=true"];
     if (compact) {
-      properties.push(
-        "bronzeStool.compact=true",
-        "bronzeStool.width=" + document.documentElement.clientWidth,
-        "bronzeStool.height=" + Math.floor(window.innerHeight - 36)
-      );
+      properties.push("bronzeStool.compact=true");
+      fitGameViewport();
+      window.addEventListener("resize", fitGameViewport);
+      window.visualViewport?.addEventListener("resize", fitGameViewport);
     }
     const [, artwork] = await Promise.all([
       cheerpjInit({
         version: 17,
-        javaProperties: properties
+        javaProperties: properties,
+        enableInputMethods: compact,
+        natives: {
+          async Java_DesktopUI_browserViewport() {
+            return (game.clientWidth << 16) | game.clientHeight;
+          }
+        }
       }),
       loadArtwork()
     ]);
@@ -52,13 +63,15 @@ play.addEventListener("click", async () => {
     launcher.hidden = true;
     game.hidden = false;
     cheerpjCreateDisplay(-1, -1, game);
-    const jar = new URL("bronze-stool-mobile.jar", window.location.href);
+    const jar = new URL("bronze-stool-fit.jar", window.location.href);
     const exitCode = await cheerpjRunJar("/app" + jar.pathname);
     status.textContent = exitCode === 0 ? "" : "The game closed unexpectedly.";
   } catch (error) {
     console.error(error);
     status.textContent = "The game could not load. Check your connection and try again.";
   } finally {
+    window.removeEventListener("resize", fitGameViewport);
+    window.visualViewport?.removeEventListener("resize", fitGameViewport);
     game.hidden = true;
     launcher.hidden = false;
     play.dataset.reload = "true";
